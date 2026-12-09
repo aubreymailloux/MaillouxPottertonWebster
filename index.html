@@ -1,0 +1,80 @@
+<!--html validated 12/8-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Home</title>
+        <link rel="stylesheet" href="./style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="MuseumInspo.html">Inspiration Starter: Artwork</a></li>
+            <li><a href="fortune.html">Guidance: Speak To The Fortune Teller</a></li>
+            <li><a href="music_recommender.html">Inspiration Starter: Music</a></li>
+            <li><a href="guess_the_artist.html">Brain Awakener: Guess The Painter</a></li>
+        </ul>
+    </nav>
+
+    <div id="textmargin">
+    <h1>Get yourself out of your creative rut!</h1>
+    <p>The creative process can take many twists and turns. This site is a place to revitalize your project using 
+        inspiration from different types of art and by playing games to aid you in your artist's block. Check out 
+        our resources below or click the random page button to avoid the decision making!
+        </p>
+        </div>
+
+    <div class="indexcolumn2">
+
+    <a href="MuseumInspo.html" class="linkasbutton">Inspiration Starter: Artwork</a>
+    <a href="Fortune.html" class="linkasbutton">Guidance: Speak with the Fortune Teller</a>
+    <a href="music_recommender.html" class="linkasbutton">Study Music Recommendation</a>
+    <a href="guess_the_artist.html" class="linkasbutton">Guess The Painter Game</a>
+    
+</div>
+
+    <div class="indexcolumn1">
+
+    <button type="button" id="randompagebutton"> Explore A Random Page!</button>
+   
+    </div>
+
+
+    <div class="footerbelow">
+        <footer>
+            <small>© 2026 Aubrey Mailloux, Dan Potterton, Nolan Webster</small>
+        </footer>
+    </div>
+
+ <script>
+        const RandomButton = document.getElementById("randompagebutton");
+            const links = [
+                "MuseumInspo.html",
+                "fortune.html",
+                "music_recommender.html",
+                "guess_the_artist.html" 
+            ];
+
+        function openRandomLink(){
+
+            const randomIndex = Math.floor(Math.random() * links.length);
+            window.open(links[randomIndex], '_blank');
+        };
+        RandomButton.addEventListener('click', openRandomLink);
+    </script>
+
+
+  </body> 
+</html>
+
+<!-- resources used
+https://www.w3schools.com/html/html_links.asp
+https://www.reddit.com/r/html5/comments/u7o29l/how_to_create_a_button_that_works_as_a_link_to/
+https://www.reddit.com/r/neocities/comments/1bp0v3f/coding_a_button_that_redirects_to_a_random_web/?share_id=caMUumqQEQKQb78jnjsE-&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1
+devTools AI assistant to troubleshoot: helped me move script to bottom of body so DOM is loaded 
+-->

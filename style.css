@@ -1,9 +1,9 @@
-/* validated 10/17/26 */
+/* CSS Validated 12/08 AAM */
 
 body {
   font-family: "Arial", sans-serif;
-  background-color: #496F5D;
-  color:antiquewhite;
+  background-color: #4169E1;
+  color: #F4EBD9;
 }
 /* navbar */
 .navbar {
@@ -11,9 +11,8 @@ body {
         list-style-type: none;
         margin: 0;
         padding: 5px;
-        background-color: #02352f;
+        background-color: #2B1700;
         overflow:hidden;
-        border-radius: 15px;
     }
     ul li {
       float: left;
@@ -24,38 +23,36 @@ body {
       color: antiquewhite;
       text-align: left;
       padding: 10px 10px;
-      border-radius: 15px;
       
     }
     ul li a:hover {
-      background-color: #04544B;
-      border-radius: 15px;
+      background-color: #7851A9;
     
     }
 }
 /* text styling */
 h1 {
-  color: #392f5a;
+  color: #262626;
   font-family: "Arial", sans-serif;
   font-size: 2.5em;
   font-weight:900;
 }
 
 h2, th {
-  color: #392f5a;
+  color: #262626;
   font-family: "Arial", sans-serif;
   font-size: 2em;
 }
 
 h3 {
-  color: antiquewhite;
+  color: #F4EBD9;
   font-family: "Arial", sans-serif;
   font-size: 1em;
 }
 
 p, footer {
   margin-bottom: 1.5rem;
-  color: antiquewhite;
+  color: #F4EBD9;
   font-family: "Arial", sans-serif;
   font-size:16px;
 }
@@ -65,52 +62,370 @@ ul {
   font-family: "Arial", sans-serif;
 }
 
-.breathingroom {
-  margin: 2em;
-  font-weight: 800;
-}
-
-/* table image size */
-
-table {
-  width: 100%;
-  table-layout: auto; 
-}
-
-  #pinterest {
-      border: #CE84AD 5px solid;
-      border-collapse: separate;
-      border-spacing:  12px;
-      font-family: "Arial", sans-serif;
-      width: 100%;
-      table-layout: fixed;
-  }
-td img, img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  display:block;
-  border-radius: 25px;
-
-}
-/*inline image and text */
-.inlineimg {
-display: flex; 
-align-items: flex-start;
-gap: 10px;
-  max-width: 100%;
-  height: auto;
-}
-.inlinetxt {
-margin-right: 4%;
-}
-
-.centerembed {
-  margin-left: 20%;
-  margin-right: 20%;
-}
-
 /*linkcolor */
-a:link {color: #9DD9D2}
-a:visited {color: #FFFD82;}
-a:hover {color: #02352f;}
+a:link {color: #F4EDB9}
+a:visited {color: #2B1700;}
+a:hover {color: blue;}
+
+button {
+display: grid;
+      text-align: center;
+      padding: 30px 30px;
+      background-color: #7851A9;
+      gap: 20px;
+      border-style: solid;
+}
+
+#textmargin {
+
+  margin-left: 2%;
+  margin-right: 2%;
+
+}
+
+.footerbelow {
+  position: fixed;
+  bottom: 0;
+
+}
+
+    .contentcolumn1 {
+        position: fixed;
+        margin-top: 7%;
+        width: 47.25%;
+        font-size: 75%;
+    }
+
+    .contentcolumn2 {
+        margin-top: 3.5%;
+        width: 47.5%;
+        position: absolute;
+        right: 0;
+        text-align: center;
+        margin-right: 1.42%;
+        padding-right: 1%;
+        height: 75vh;
+        overflow: scroll; }
+
+/* index columns */
+
+      .indexcolumn1 {
+        width: 47.25%;
+        flex-direction: column;
+        margin-left: 1.42%;
+        padding-left: 1%;
+        display: inline-block;
+        overflow: scroll;
+        width: 40%;
+
+      }
+
+    .indexcolumn2 {
+        width: 47.5%;
+        right: 0;
+        text-align: center;
+        position: fixed;
+        margin-right: 1.42%;
+        padding-right: 1%;
+        height: 60vh;
+        overflow: scroll;
+        display: inline-block; 
+        width: 50%;
+    }
+
+
+    .linkasbutton {
+        display: grid;
+      text-align: center;
+      text-decoration-color: #262626;
+      padding: 30px 30px;
+      background-color: #7851A9;
+      gap: 700px;
+      border-style: solid; 
+      border-color: yellow;
+      border-width: 2px;
+      margin: 2em;
+      font-weight: 800;
+      transition-duration: 0.4s;
+}
+/* END index styling */
+
+/* Begin museumInspo.html Styling */
+
+    .img-text-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+     align-items: flex-start;
+     gap: 16px;
+    }
+
+   .image-container {
+    width: 400px;
+    height: 500px;
+    border: 2px solid black;
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: left;
+    align-items: flex-start;
+    }
+
+  .image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: left;
+    align-items: flex-start;
+    }
+
+/* end museumInspo.html Styling */
+
+/* START STYLING FOR GUESS THE PAINTER AND MUSIC RECOMMENDER */
+
+.buttonStyle {
+    border-style: solid; 
+    border-color: yellow;
+    color: white;
+    font-weight: 600;
+    width: 125px;
+    height: 125px;
+    padding: 2%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition-duration: 0.4s;
+}
+
+#randompagebutton {
+  text-align: center;
+  text-decoration-color: #262626;
+  font-size: 300%;
+  padding: 100px 60px;
+  background-color: #7851A9;
+  gap: 20px;
+  border-style: solid; 
+  border-color: yellow;
+  font-weight: 600;
+  transition-duration: 0.4s;
+
+}
+
+button:hover {
+    background-color: yellow;
+    font-weight: bold;
+    color: blue;
+    border-color:blue;
+}
+
+.header{
+    color: white;
+    justify-content: center;
+    align-items: center;
+}
+
+.scoreboardContainer{
+    width: 360px;
+    height: 130px;
+    position: relative;
+    float: left;
+    margin: 2%;
+}
+
+.buttonContainer{
+    width: 500px;
+    height: 150px;
+    position: relative;
+    float: left;
+    align-items: center;
+    margin: 2%;
+    padding-top: 4%;
+    justify-content: center;
+}
+
+.buttonRowElement{
+    width: 150px;
+    height: 100px;
+    margin-top: 5px;
+    margin-left: 5px;
+    margin-right: 5px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    float: left;
+    border-radius: 5%;
+    position: relative;
+}
+
+
+.scoreboardPanelHead{
+    border-style: solid;
+    border-color: black;
+    border-width: 3px;
+    background-color: #7851A9;
+    color: white;
+    width: 100px;
+    height: 50px;
+    margin-top: 10px;
+    margin-left: 5px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    float: left;
+    border-radius: 5%;
+    position: relative;
+}
+
+.scoreboardPanelRow{
+    border-style: solid;
+    border-color: black;
+    border-width: 3px;
+    background-color: #7851A9;
+    color: white;
+    width: 100px;
+    height: 50px;
+    margin-top: 5px;
+    margin-left: 5px;
+    margin-right: 5px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    float: left;
+    border-radius: 5%;
+    position: relative;
+}
+
+.questionPanel{
+    margin: 2%;
+    padding: 2%;
+    background: #7851A9;
+    color: white;
+    border-style: solid;
+    border-color: black;
+    width: 410px;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+
+}
+
+.mainFrame{
+    padding: 2%;
+    width: 95%;
+}
+
+.mainFrameCol1{
+    width: 49%;
+    float: left;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+.mainFrameCol2{
+    width: 49%;
+    float: right;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.imgContainer{
+    width: 75%;
+    border-style: solid;
+    border-color: black;
+    border-width: 2px;
+    padding: 2%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    object-fit: contain;
+}
+
+.imgContainer2{
+    width: 75%;
+    border-style: solid;
+    border-color: black;
+    border-width: 2px;
+    padding: 2%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    object-fit: contain;
+    background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTa-iGKYiLehkBSLRgYFybOLZMJrRoBfqaInF9TUEnOdw&s=10);
+}
+
+.container{
+    width: 500px;
+    height: 525px;
+    position: relative;
+    float: left;
+    margin: 5px;
+    padding: 5px;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.row{
+    width: 470px;
+    height: 25px;
+    position: relative;
+    display: flex;
+    margin: 10px;
+    padding: 2px;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.row1{
+    width: 470px;
+    height: 25px;
+    position: relative;
+    display: flex;
+    margin: 10px;
+    padding: 5px;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    background: #7851A9;
+    color: white;
+    border-style: solid;
+    border-color: black;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.row2{
+    width: 470px;
+    height: 150px;
+    position: relative;
+    display: flex;
+    margin: 10px;
+    padding: 5px;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    background: #7851A9;
+    color: white;
+    border-style: solid;
+    border-color: black;
+    border-radius: 5px;
+    text-align: center;
+
+}
+
+.select{
+    width: 360px;
+}
+
+/* END STYLING FOR GUESS THE PAINTER AND MUSIC RECOMMENDER */

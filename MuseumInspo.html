@@ -1,0 +1,92 @@
+<!-- Code validated 12/8 AAM -->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Inspiration Starter: The Metropolitan Museum of Art</title>
+        <link rel="stylesheet" href="./style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+
+<script>
+    async function onClickSubmit(){
+        var RandomObjectID = Math.floor(Math.random() * (100000));
+        const url = `https://collectionapi.metmuseum.org/public/collection/v1/objects/${RandomObjectID}`;
+        const response = await fetch(url);
+        if (!response.ok) return onClickSubmit();
+       
+        const jsonData = await response.json();
+        
+        /* If the image is missing, code tries again */
+        if (!jsonData.primaryImage) {
+            return onClickSubmit();
+            }
+
+        const wrapper = document.getElementById('imageWrapper');
+        wrapper.innerHTML = '';
+
+        const img = document.createElement('img');
+        img.id = 'metImage';
+        img.src = jsonData.primaryImage;
+        img.alt = `${jsonData.title} (${jsonData.objectDate})`;
+        wrapper.appendChild(img);
+
+        document.getElementById('title').innerHTML = jsonData.title;
+        document.getElementById('objectDate').innerHTML = jsonData.objectDate;
+        document.getElementById('artistDisplayName').innerHTML = jsonData.artistDisplayName;
+        document.getElementById('country').innerHTML = jsonData.country;
+        document.getElementById('artistDisplayBio').innerHTML = jsonData.artistDisplayBio;
+        document.getElementById('medium').innerHTML = jsonData.medium;
+        document.getElementById('department').innerHTML = jsonData.department;
+        document.getElementById('creditLine').innerHTML = jsonData.creditLine;
+        document.getElementById('repository').innerHTML = jsonData.repository;
+    }
+
+</script>
+</head>
+
+<body>
+<nav class="navbar">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="MuseumInspo.html">Inspiration Starter: Artwork</a></li>
+            <li><a href="fortune.html">Guidance: Speak To The Fortune Teller</a></li>
+            <li><a href="Music_recommender.html">Inspiration Starter: Music</a></li>
+            <li><a href="guess_the_artist.html">Brain Awakener: Guess The Painter</a></li>
+            
+        </ul>
+
+    </nav>
+
+
+    <h1>Inspiration Starter: The Metropolitan Museum of Art</h1>
+    <p>Sometimes a writer's block can be relieved with a little bit of artistic input. Click the button below to see how!</p>
+    
+    <h2>Your Artwork Is: <span id="title"></span></h2>
+
+    <div class="img-text-container">
+
+    <div id="imageWrapper" class="image-container"></div>
+  
+    <div>
+    <p><span id="artistDisplayName"></span></p>
+    <p><span id="artistDisplayBio"></span></p>
+    <p><span id="objectDate"></span></p>
+    <p><span id="country"></span></p>
+    <p><span id="medium"></span></p>
+    <p><span id="department"></span></p>
+    <p><span id="creditLine"></span></p>
+    <p><span id="repository"></span></p>
+    
+        </div>
+    
+<button type="button" id="submit" onclick="onClickSubmit()">Click Here for Inspiration</button>
+
+</div>
+
+    <div class="footerbelow">
+        <footer>
+            <small>© 2026 Aubrey Mailloux, Dan Potterton, Nolan Webster</small>
+        </footer>
+    </div>
+  </body> 
+</html>

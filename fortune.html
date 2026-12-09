@@ -1,0 +1,120 @@
+<!--validated 12/8-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Guidance: Speak To The Fortune Teller</title>
+        <link rel="stylesheet" href="./style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+    </head>
+    <body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="MuseumInspo.html">Inspiration Starter: Artwork</a></li>
+            <li><a href="fortune.html">Guidance: Speak To The Fortune Teller</a></li>
+            <li><a href="music_recommender.html">Inspiration Starter: Music</a></li>
+            <li><a href="guess_the_artist.html">Brain Awakener: Guess The Painter</a></li>
+        </ul>
+    </nav>
+        <h1>Guidance: Speak To The Fortune Teller</h1>
+        <h2>If it's inspiration that you seek, to the Fortune Teller you must speak...</h2>
+        <div class="mainFrame">
+            <div class="mainFrameCol1">
+                <div class="container">
+                    <h3>Tell me your ills, weary internet traveller.</h3>
+                    <div class="row1"><label for="mood-q">How is your mood?</label></div>
+                    <div class="row">
+                        <select class="select" id="mood-q" name="mood">
+                            <option value="m1">Bored</option>
+                            <option value="m2">Anxious</option>
+                            <option value="m3">Confused</option>
+                        </select></div>
+                    <div class="row1"><label for="problem-q">What is the nature of your problem?</label></div>
+                    <div class="row">
+                        <select class="select" id="problem-q" name="problem">
+                            <option value="p1">Ontological</option>
+                            <option value="p2">Teleological</option>
+                            <option value="p3">Philosophical</option>
+                        </select></div>
+                    <div class="row1"><label for="goal-q">How would you like to fix this?</label></div>
+                    <div class="row">
+                        <select class="select" id="goal-q" name="goal">
+                                    <option value="g1">Persist</option>
+                                    <option value="g2">Give Up</option>
+                                    <option value="g3">Restart</option>
+                            </select></div>
+                    <div class="row" style="height:30px">
+                            <button class="buttonStyle" style="width: 470px; border-radius: 5px;" id="reveal">Reveal My Fate</button>
+                            </div>
+                    <h3 id="fortune">Your Fortune: </h3>
+                    <script>
+                        const readout={
+                            //Defines a unique key, and colon acts like an = so I can give it text value
+                            "m1-p1-g1":"<p>Art is not what you see, but what you make others see, said Edgar Degas.</p>",
+                            "m1-p1-g2":"<p>Life obliges me to do something, so I paint, said Rene Magritte.</p>",
+                            "m1-p1-g3":"<p>A Good artist has less time than ideas, said Martin Kippenberger.</p>",
+                            "m1-p2-g1":"<p>Every good painter paints what he is, said Jackson Pollock.</p>",
+                            "m1-p2-g2":"<p>Whether you succeed or not is irrelevant, there is no such thing. Making your unknown known is the important thing, said Georgia O’Keeffe.</p>",
+                            "m1-p2-g3":"<p>If I create from the heart, nearly everything works; if from the head, almost nothing, said Marc Chagall.</p>",
+                            "m1-p3-g1":"<p>I can't get too offended when somebody parodies me, said Weird Al Yankovic.</p>",
+                            "m1-p3-g2":"<p>The artist is a receptacle for emotions that come from all over the place: from the sky, from the earth, from a scrap of paper, from a passing shape, from a spider’s web, said Pablo Picasso.</p>",
+                            "m1-p3-g3":"<p>A film is made three times: once when you write it, once when you shoot it, and once when you edit it, said Jean-Luc Godard.</p>",
+                            "m2-p1-g1":"<p>A work of art which did not begin in emotion is not art, said Paul Cezanne.</p>",
+                            "m2-p1-g2":"<p>It's insecurity that is always chasing you and standing in the way of your dreams, said Vin Diesel.</p>",
+                            "m2-p1-g3":"<p>The longer you look at an object, the more abstract it becomes, and, ironically, the more real, said Lucian Freud.</p>",
+                            "m2-p2-g1":"<p>Poor is the pupil who does not surpass his master, said Leonardo da Vinci.</p>",
+                            "m2-p2-g2":"<p>There is no must in art because art is free, said Wassily Kandinsky.</p>",
+                            "m2-p2-g3":"<p>LMAO</p>",
+                            "m2-p3-g1":"<p>The aim of art is to represent not the outward appearance of things, but their inward significance, said Aristotle.</p>",
+                            "m2-p3-g2":"<p>Life beats down and crushes the soul and art reminds you that you have one, said Stella Adler.</p>",
+                            "m2-p3-g3":"<p>I saw the angel in the marble and carved until I set him free, said Michelangelo...whatever that means.</p>",
+                            "m3-p1-g1":"<p>There is no perfect time to write. There's only now, said Barbara Kingsolver.</p>",
+                            "m3-p1-g2":"<p>Nothing leads so straight to futility as literary ambitions without systematic knowledge, said H. G. Wells.</p>",
+                            "m3-p1-g3":"<p>Visions are worth fighting for. Why spend your life making someone else's dreams? said Tim Burton.</p>",
+                            "m3-p2-g1":"<p>I don't say everything, but I paint everything, said Pablo Picasso.</p>",
+                            "m3-p2-g2":"<p>The holy grail is to spend less time making the picture than it takes people to look at it, said Banksy.</p>",
+                            "m3-p2-g3":"<p>Art is the only way to run away without leaving home, said Twyla Tharp.</p>",
+                            "m3-p3-g1":"<p>An artist cannot fail; it is a success to be one, said Charles Horton Cooley.</p>",
+                            "m3-p3-g2":"<p>An artist never really finishes his work; he merely abandons it, said Paul Valéry.</p>",
+                            "m3-p3-g3":"<p>The only time I feel alive is when I'm painting, said Vincent Van Gogh.</p>",
+                        };
+                        document.getElementById("reveal").addEventListener("click", () => {
+                            //"show-result" is button ID
+                            //addEventListener means wait until this thing happens
+                            //That thing is the "click" which is specific syntax. Alternates here: https://www.w3schools.com/jsref/dom_obj_event.asp
+                            //This part "() =>" means that ...
+                            const moodPart=document.getElementById("mood-q").value;
+                            //Whatever was selected for mood will feed into combo key
+                            const problemPart=document.getElementById("problem-q").value;
+                            // Same
+                            const goalPart=document.getElementById("goal-q").value;
+                            // Same
+                            const combination = `${moodPart}-${problemPart}-${goalPart}`;
+                            // The values from the select options here feed into the readout combo key.
+                            //$ means whatever is there
+                            //This above is a "template literal", which uses `back ticks` to explicate  
+                            const result = readout[combination];
+                        document.getElementById("fortune").innerHTML=result;
+                        });
+                        </script>
+                        <br><br>
+                </div>
+            </div>
+        </div>
+        <div class="mainFrameCol2">
+            <div class="imgContainer2">
+                <img src="IMG_8599.png" style="width: 50%; height: 50%; max-width: 75%;" id="image" alt="starry background">
+            </div>
+                <a href="HubbleSpaceBackground.jpg">"Background image: https://en.wikipedia.org/wiki/Hubble_Ultra-Deep_Field>"</a> 
+        </div>
+        <div class="footerbelow">
+            <footer>
+                <small>Quotes from https://www.culturaloffice.org/wp-content/uploads/2014/06/Inspirational-Arts-Quotes.pdf, https://indiefilmhustle.com/filmmaking-quotes/ and https://stevelaube.com/twenty-five-fantastic-quotes-about-words-and-writers/.</small>
+                <br>
+                <br>
+                <small>© 2026 Aubrey Mailloux, Dan Potterton, Nolan Webster</small>
+            </footer>
+        </div>
+    </body>
+</html>
